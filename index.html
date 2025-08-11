@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri Foto Pribadi</title>
+ <style>
+    body {
+  font-family: sans-serif;
+  text-align: center;
+  background: url("img2/foto71.jpg") no-repeat center center;
+  background-size: 170%; /* Ubah angka ini untuk besar/kecil */
+  background-attachment: fixed;
+  margin: 0;
+}
+    h1 {
+      color: #333;
+      margin-top: 20px;
+    }
+    .foto-box {
+      margin: 20px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    .foto-box img {
+      width: 100px;
+      max-width: 130px;
+      height: auto;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .foto-box img:hover {
+      transform: scale(1.02);
+    }
+    .download-btn {
+      display: block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    /* Style untuk lightbox popup */
+    #lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+    #lightbox a {
+      margin-top: 20px;
+      background: #28a745;
+      padding: 10px 15px;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+.nav-buttons {
+  position: fixed;
+  top: 20px;
+  right: 0; /* nempel ke kanan */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8px;
+  border-radius: 8px 0 0 8px; /* sudut kiri membulat, kanan rata */
+  z-index: 10000;
+}
+
+.nav-buttons a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  background: #007bff;
+  padding: 3px 6px;
+  font-size: 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-buttons a:hover {
+  background: #0056b3;
+}
+
+
+</style>
+</head>
+
+<body>
+  <h1>📷 Galeri Foto 1</h1>
+
+  <!-- FOTO 1 -->
+  <div class="foto-box">
+    <img src="img2/foto1.jpg" alt="Foto 1" loading="lazy" onclick="bukaLightbox('img2/foto1.jpg')">
+    <a href="img/foto1.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+  <!-- FOTO 2 -->
+  <div class="foto-box">
+    <img src="img2/foto2.jpg" alt="Foto 2" loading="lazy" onclick="bukaLightbox('img2/foto2.jpg')">
+    <a href="img/foto2.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+  <!-- FOTO 3 -->
+  <div class="foto-box">
+    <img src="img2/foto3.jpg" alt="Foto 3" loading="lazy" onclick="bukaLightbox('img2/foto3.jpg')">
+    <a href="img/foto3.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 5 -->
+  <div class="foto-box">
+    <img src="img2/foto5.jpg" alt="Foto 5" loading="lazy" onclick="bukaLightbox('img2/foto5.jpg')">
+    <a href="img/foto5.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+    <!-- FOTO 50 -->
+  <div class="foto-box">
+    <img src="img2/foto50.jpg" alt="Foto 4" height="130px"
+    width="120px"loading="lazy" onclick="bukaLightbox('img2/foto50.jpg')">
+    <a href="img/foto50.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+          <!-- FOTO 13 -->
+  <div class="foto-box">
+    <img src="img2/foto13.jpg" alt="Foto 13" loading="lazy" onclick="bukaLightbox('img2/foto13.jpg')">
+    <a href="img/foto13.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+  <!-- Link ke halaman selanjutnya -->
+    <!-- FOTO 7 -->
+  <div class="foto-box">
+    <img src="img2/foto7.jpg" alt="Foto 7" loading="lazy" onclick="bukaLightbox('img2/foto7.jpg')">
+    <a href="img/foto7.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 8 -->
+  <div class="foto-box">
+    <img src="img2/foto8.jpg" alt="Foto 8" loading="lazy" onclick="bukaLightbox('img2/foto8.jpg')">
+    <a href="img/foto8.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+    <!-- FOTO 9 -->
+  <div class="foto-box">
+    <img src="img2/foto9.jpg" alt="Foto 9" loading="lazy" onclick="bukaLightbox('img2/foto9.jpg')">
+    <a href="img/foto9.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+  
+   <!-- FOTO 10 -->
+  <div class="foto-box">
+    <img src="img2/foto10.jpg" alt="Foto 10" loading="lazy" onclick="bukaLightbox('img2/foto10.jpg')">
+    <a href="img/foto10.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+    <!-- FOTO 11 -->
+  <div class="foto-box">
+    <img src="img2/foto11.jpg" alt="Foto 11" loading="lazy" onclick="bukaLightbox('img2/foto11.jpg')">
+    <a href="img/foto11.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+          <!-- FOTO 14 -->
+  <div class="foto-box">
+    <img src="img2/foto14.jpg" alt="Foto 14" loading="lazy" onclick="bukaLightbox('img2/foto14.jpg')">
+    <a href="img/foto14.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+    <!-- FOTO 12 -->
+  <div class="foto-box">
+    <img src="img2/foto12.jpg" alt="Foto 12" width="140" height="150" loading="lazy" onclick="bukaLightbox('img2/foto12.jpg')">
+    <a href="img/foto12.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+          <!-- FOTO 4 -->
+  <div class="foto-box">
+    <img src="img2/foto4.jpg" alt="Foto 4" height="150px" width="140px"loading="lazy" onclick="bukaLightbox('img2/foto4.jpg')">
+    <a href="img/foto4.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+          <!-- FOTO 6 -->
+  <div class="foto-box">
+    <img src="img2/foto6.jpg" alt="Foto 7" loading="lazy" onclick="bukaLightbox('img2/foto6.jpg')">
+    <a href="img/foto6.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 15 -->
+  <div class="foto-box">
+    <img src="img2/foto15.jpg" alt="Foto 15" loading="lazy" onclick="bukaLightbox('img2/foto15.jpg')">
+    <a href="img/foto15.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+      <!-- FOTO 16 -->
+  <div class="foto-box">
+    <img src="img2/foto16.jpg" alt="Foto 16" loading="lazy" onclick="bukaLightbox('img2/foto16.jpg')">
+    <a href="img/foto16.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+      <!-- FOTO 18 -->
+  <div class="foto-box">
+    <img src="img2/foto18.jpg" alt="Foto 18" loading="lazy" onclick="bukaLightbox('img2/foto18.jpg')">
+    <a href="img/foto18.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 17 -->
+  <div class="foto-box">
+    <img src="img2/foto17.jpg" alt="Foto 17" loading="lazy" onclick="bukaLightbox('img2/foto17.jpg')">
+    <a href="img/foto17.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 19 -->
+  <div class="foto-box">
+    <img src="img2/foto19.jpg" alt="Foto 19" loading="lazy" onclick="bukaLightbox('img2/foto19.jpg')">
+    <a href="img/foto19.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 20 -->
+  <div class="foto-box">
+    <img src="img2/foto20.jpg" alt="Foto 20" loading="lazy" onclick="bukaLightbox('img2/foto20.jpg')">
+    <a href="img/foto20.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 21 -->
+  <div class="foto-box">
+    <img src="img2/foto21.jpg" alt="Foto 21" loading="lazy" onclick="bukaLightbox('img2/foto21.jpg')">
+    <a href="img/foto21.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 22 -->
+  <div class="foto-box">
+    <img src="img2/foto22.jpg" alt="Foto 20" loading="lazy" onclick="bukaLightbox('img2/foto22.jpg')">
+    <a href="img/foto22.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 23 -->
+  <div class="foto-box">
+    <img src="img2/foto23.jpg" alt="Foto 23" loading="lazy" onclick="bukaLightbox('img2/foto23.jpg')">
+    <a href="img/foto23.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 24 -->
+  <div class="foto-box">
+    <img src="img2/foto24.jpg" alt="Foto 24" loading="lazy" onclick="bukaLightbox('img2/foto24.jpg')">
+    <a href="img/foto24.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 26 -->
+  <div class="foto-box">
+    <img src="img2/foto26.jpg" alt="Foto 26" loading="lazy" onclick="bukaLightbox('img2/foto26.jpg')">
+    <a href="img/foto26.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 25 -->
+  <div class="foto-box">
+    <img src="img2/foto25.jpg" alt="Foto 25" loading="lazy" onclick="bukaLightbox('img2/foto25.jpg')">
+    <a href="img/foto25.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 29 -->
+  <div class="foto-box">
+    <img src="img2/foto29.jpg" alt="Foto 29" loading="lazy" onclick="bukaLightbox('img2/foto29.jpg')">
+    <a href="img/foto29.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 28 -->
+  <div class="foto-box">
+    <img src="img2/foto28.jpg" alt="Foto 28" loading="lazy" onclick="bukaLightbox('img2/foto28.jpg')">
+    <a href="img/foto28.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 30 -->
+  <div class="foto-box">
+    <img src="img2/foto30.jpg" alt="Foto 30" loading="lazy" onclick="bukaLightbox('img2/foto30.jpg')">
+    <a href="img/foto30.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 27 -->
+  <div class="foto-box">
+    <img src="img2/foto27.jpg" alt="Foto 27" loading="lazy" onclick="bukaLightbox('img2/foto27.jpg')">
+    <a href="img/foto27.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 37 -->
+  <div class="foto-box">
+    <img src="img2/foto37.jpg" alt="Foto 37" loading="lazy" onclick="bukaLightbox('img2/foto37.jpg')">
+    <a href="img/foto37.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 31 -->
+  <div class="foto-box">
+    <img src="img2/foto31.jpg" alt="Foto 31" loading="lazy" onclick="bukaLightbox('img2/foto31.jpg')">
+    <a href="img/foto31.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+    <!-- FOTO 33 -->
+  <div class="foto-box">
+    <img src="img2/foto33.jpg" alt="Foto 33" loading="lazy" onclick="bukaLightbox('img2/foto33.jpg')">
+    <a href="img/foto33.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 34 -->
+  <div class="foto-box">
+    <img src="img2/foto34.jpg" alt="Foto 34" loading="lazy" onclick="bukaLightbox('img2/foto34.jpg')">
+    <a href="img/foto34.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 43 -->
+  <div class="foto-box">
+    <img src="img2/foto43.jpg" alt="Foto 43" loading="lazy" onclick="bukaLightbox('img2/foto43.jpg')">
+    <a href="img/foto43.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+      <!-- FOTO 35 -->
+  <div class="foto-box">
+    <img src="img2/foto35.jpg" alt="Foto 35" loading="lazy" onclick="bukaLightbox('img2/foto35.jpg')">
+    <a href="img/foto35.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+        <!-- FOTO 32 -->
+  <div class="foto-box">
+    <img src="img2/foto32.jpg" alt="Foto 32" loading="lazy" onclick="bukaLightbox('img2/foto32.jpg')">
+    <a href="img/foto32.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+          <!-- FOTO 36 -->
+  <div class="foto-box">
+    <img src="img2/foto36.jpg" alt="Foto 36" loading="lazy" onclick="bukaLightbox('img2/foto36.jpg')">
+    <a href="img/foto36.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 40 -->
+  <div class="foto-box">
+    <img src="img2/foto40.jpg" alt="Foto 40" loading="lazy" onclick="bukaLightbox('img2/foto40.jpg')">
+    <a href="img/foto40.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 41 -->
+  <div class="foto-box">
+    <img src="img2/foto41.jpg" alt="Foto 41" loading="lazy" onclick="bukaLightbox('img2/foto41.jpg')">
+    <a href="img/foto41.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+           <!-- FOTO 39 -->
+  <div class="foto-box">
+    <img src="img2/foto39.jpg" alt="Foto 39" loading="lazy" onclick="bukaLightbox('img2/foto39.jpg')">
+    <a href="img/foto39.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 42 -->
+  <div class="foto-box">
+    <img src="img2/foto42.jpg" alt="Foto 42" loading="lazy" onclick="bukaLightbox('img2/foto42.jpg')">
+    <a href="img/foto42.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 44 -->
+  <div class="foto-box">
+    <img src="img2/foto44.jpg" alt="Foto 44" loading="lazy" onclick="bukaLightbox('img2/foto44.jpg')">
+    <a href="img/foto44.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 45 -->
+  <div class="foto-box">
+    <img src="img2/foto45.jpg" alt="Foto 45" loading="lazy" onclick="bukaLightbox('img2/foto45.jpg')">
+    <a href="img/foto45.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 46 -->
+  <div class="foto-box">
+    <img src="img2/foto46.jpg" alt="Foto 46" loading="lazy" onclick="bukaLightbox('img2/foto46.jpg')">
+    <a href="img/foto46.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+         <!-- FOTO 38 -->
+  <div class="foto-box">
+    <img src="img2/foto38.jpg" alt="Foto 38" loading="lazy" onclick="bukaLightbox('img2/foto38.jpg')">
+    <a href="img/foto38.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 49 -->
+  <div class="foto-box">
+    <img src="img2/foto49.jpg" alt="Foto 49" loading="lazy" onclick="bukaLightbox('img2/foto49.jpg')">
+    <a href="img/foto49.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 47 -->
+  <div class="foto-box">
+    <img src="img2/foto47.jpg" alt="Foto 47" loading="lazy" onclick="bukaLightbox('img2/foto47.jpg')">
+    <a href="img/foto47.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 51 -->
+  <div class="foto-box">
+    <img src="img2/foto51.jpg" alt="Foto 51" loading="lazy" onclick="bukaLightbox('img2/foto51.jpg')">
+    <a href="img/foto51.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 52 -->
+  <div class="foto-box">
+    <img src="img2/foto52.jpg" alt="Foto 51" loading="lazy" onclick="bukaLightbox('img2/foto52.jpg')">
+    <a href="img/foto52.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 53 -->
+  <div class="foto-box">
+    <img src="img2/foto53.jpg" alt="Foto 51" loading="lazy" onclick="bukaLightbox('img2/foto53.jpg')">
+    <a href="img/foto53.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 54 -->
+  <div class="foto-box">
+    <img src="img2/foto54.jpg" alt="Foto 54" loading="lazy" onclick="bukaLightbox('img2/foto54.jpg')">
+    <a href="img/foto54.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 55 -->
+  <div class="foto-box">
+    <img src="img2/foto55.jpg" alt="Foto 55" loading="lazy" onclick="bukaLightbox('img2/foto55.jpg')">
+    <a href="img/foto55.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 56 -->
+  <div class="foto-box">
+    <img src="img2/foto56.jpg" alt="Foto 56" loading="lazy" onclick="bukaLightbox('img2/foto56.jpg')">
+    <a href="img/foto56.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 57 -->
+  <div class="foto-box">
+    <img src="img2/foto57.jpg" alt="Foto 57" loading="lazy" onclick="bukaLightbox('img2/foto57.jpg')">
+    <a href="img/foto57.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 58 -->
+  <div class="foto-box">
+    <img src="img2/foto58.jpg" alt="Foto 58" loading="lazy" onclick="bukaLightbox('img2/foto58.jpg')">
+    <a href="img/foto58.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 59 -->
+  <div class="foto-box">
+    <img src="img2/foto59.jpg" alt="Foto 59" loading="lazy" onclick="bukaLightbox('img2/foto59.jpg')">
+    <a href="img/foto59.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 60 -->
+  <div class="foto-box">
+    <img src="img2/foto60.jpg" alt="Foto 60" loading="lazy" onclick="bukaLightbox('img2/foto60.jpg')">
+    <a href="img/foto60.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 61 -->
+  <div class="foto-box">
+    <img src="img2/foto61.jpg" alt="Foto 61" loading="lazy" onclick="bukaLightbox('img2/foto61.jpg')">
+    <a href="img/foto61.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 62 -->
+  <div class="foto-box">
+    <img src="img2/foto62.jpg" alt="Foto 62" loading="lazy" onclick="bukaLightbox('img2/foto62.jpg')">
+    <a href="img/foto62.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 63 -->
+  <div class="foto-box">
+    <img src="img2/foto63.jpg" alt="Foto 63" loading="lazy" onclick="bukaLightbox('img2/foto63.jpg')">
+    <a href="img/foto63.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 64 -->
+  <div class="foto-box">
+    <img src="img2/foto64.jpg" alt="Foto 64" loading="lazy" onclick="bukaLightbox('img2/foto64.jpg')">
+    <a href="img/foto64.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 65 -->
+  <div class="foto-box">
+    <img src="img2/foto65.jpg" alt="Foto 65" loading="lazy" onclick="bukaLightbox('img2/foto65.jpg')">
+    <a href="img/foto65.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 66 -->
+  <div class="foto-box">
+    <img src="img2/foto66.jpg" alt="Foto 66" loading="lazy" onclick="bukaLightbox('img2/foto66.jpg')">
+    <a href="img/foto66.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 67 -->
+  <div class="foto-box">
+    <img src="img2/foto67.jpg" alt="Foto 67" loading="lazy" onclick="bukaLightbox('img2/foto67.jpg')">
+    <a href="img/foto67.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 68 -->
+  <div class="foto-box">
+    <img src="img2/foto68.jpg" alt="Foto 68" loading="lazy" onclick="bukaLightbox('img2/foto68.jpg')">
+    <a href="img/foto68.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+  <div class="foto-box">
+    <img src="img2/foto48.jpg" alt="Foto 48" loading="lazy" onclick="bukaLightbox('img2/foto48.jpg')">
+    <a href="img/foto48.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 70 -->
+  <div class="foto-box">
+    <img src="img2/foto70.jpg" alt="Foto 70" loading="lazy" onclick="bukaLightbox('img2/foto70.jpg')">
+    <a href="img/foto70.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+     <!-- FOTO 69 -->
+  <div class="foto-box">
+    <img src="img2/foto69.jpg" alt="Foto 69" loading="lazy" onclick="bukaLightbox('img2/foto69.jpg')">
+    <a href="img/foto69.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+
+     <!-- FOTO 71 -->
+  <div class="foto-box">
+    <img src="img2/foto71.jpg" alt="Foto 71" loading="lazy" onclick="bukaLightbox('img2/foto71.jpg')">
+    <a href="img/foto71.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+   <!-- FOTO 72 -->
+  <div class="foto-box">
+    <img src="img2/foto72.jpg" alt="Foto 72" loading="lazy" onclick="bukaLightbox('img2/foto72.jpg')">
+    <a href="img/foto72.jpg" download class="download-btn">⬇️ Download</a>
+  </div>
+<br>
+   </div>
+  <div class="nav-buttons">
+  <a href="index2.html">lanjut</a>
+</div>
+  <!-- Lightbox Preview -->
+  <div id="lightbox" onclick="tutupLightbox()">
+    <img id="lightbox-img" src="">
+    <a id="lightbox-download" href="" download>⬇️ Simpan Gambar Ini</a>
+  </div>
+
+  <!-- Script Lightbox -->
+  <script>
+  function bukaLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox-download").href = src;
+    document.getElementById("lightbox").style.display = "flex";
+  }
+
+  function tutupLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+  }
+
+  // ==== SISTEM LOGIN TIMEOUT 5 MENIT ====
+  const MAX_IDLE_TIME = 5 * 60 * 1000; // 5 menit
+  const loginTime = localStorage.getItem("loginTime");
+
+  if (!loginTime || (Date.now() - loginTime) > MAX_IDLE_TIME) {
+    window.location.href = "login.html";
+  } else {
+    let idleTimer;
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        localStorage.removeItem("loginTime");
+        window.location.href = "login.html";
+      }, MAX_IDLE_TIME);
+    }
+    document.onclick = resetIdleTimer;
+    document.onmousemove = resetIdleTimer;
+    document.onkeypress = resetIdleTimer;
+    resetIdleTimer();
+  }
+</script>
+
+<!-- Script cek ukuran file -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const tombolDownload = document.querySelectorAll(".download-btn");
+
+  tombolDownload.forEach(tombol => {
+    tombol.addEventListener("click", function(e) {
+      e.preventDefault();
+
+      const url = tombol.getAttribute("href");
+
+      fetch(url, { method: 'HEAD' })
+        .then(res => {
+          let size = res.headers.get('Content-Length');
+          if (size) {
+            let ukuran = (size / 1024).toFixed(2) + ' KB';
+            if (size >= 1048576) {
+              ukuran = (size / 1048576).toFixed(2) + ' MB';
+            }
+            if (confirm(`Ukuran file: ${ukuran}\nMau download?`)) {
+              window.location.href = url;
+            }
+          } else {
+            alert('Tidak bisa cek ukuran file.');
+            window.location.href = url;
+          }
+        })
+        .catch(() => {
+          alert('Gagal cek ukuran file.');
+          window.location.href = url;
+        });
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Dulu</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: url("img2/foto71.jpg") no-repeat center center;
+  background-size: 800px 600px; /* atur ukuran sesuai kebutuhan */
+  background-position: center center; /* posisi di tengah */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: white;
+}
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5); /* efek gelap di belakang */
+      backdrop-filter: blur(5px);
+    }
+    .login-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+      text-align: center;
+      width: 300px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    .login-box h2 {
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: linear-gradient(90deg, #4CAF50, #2e8b57);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #45a049, #276b46);
+      transform: scale(1.05);
+    }
+    #error {
+      margin-top: 10px;
+      color: #ff7777;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="login-box">
+    <h2>🔒 Masukkan Password.
+    "tangal jadian"❤️</h2>
+    <input type="text" id="password" placeholder="Password">
+    <button onclick="cekPassword()">Login</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    const MAX_IDLE_TIME = 5 * 60 * 1000; // 5
+    const loginTime = localStorage.getItem("loginTime");
+
+    if (loginTime && (Date.now() - loginTime) <= MAX_IDLE_TIME) {
+      window.location.href = "index.html";
+    }
+
+    function cekPassword() {
+      const pass = document.getElementById("password").value;
+      if (pass === "131222") {
+        localStorage.setItem("loginTime", Date.now());
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("error").textContent = "Password salah!";
+      }
+    }
+  </script>
+</body>
+</html>
